@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="gu" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PocketWeb | Global E-Commerce & Enterprise Web Architecture</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans (Luxury Tech), Playfair Display (Authority), Noto Sans Gujarati -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Gujarati"', 'sans-serif'],
+                        serif: ['"Playfair Display"', '"Noto Sans Gujarati"', 'serif'],
+                        gujarati: ['"Noto Sans Gujarati"', 'sans-serif'],
+                    },
+                    colors: {
+                        // ન્યુરોમાર્કેટિંગ કલર પેલેટ (વિશ્વાસ, વૈભવ અને સરળતા)
+                        obsidian: '#090C15',      // ઊંડો વિશ્વાસ અને એકાગ્રતા (Deep Trust)
+                        slateLuxury: '#111625',   // પ્રીમિયમ કાર્ડ બેકગ્રાઉન્ડ
+                        royalGold: '#D4AF37',     // કરોડોની વેલ્યુ અને સફળતાનું પ્રતીક
+                        goldLight: '#F3E5AB',     // સોફ્ટ લક્ઝરી હાઈલાઈટ
+                        trustBlue: '#2563EB',     // વૈશ્વિક ટેકનોલોજી અને સુરક્ષા
+                        pureSurface: '#F8FAFC',   // આંખોને ઠંડક આપતો સાફ બેકગ્રાઉન્ડ
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* સાયકોલોજિકલ વિઝ્યુઅલ હાર્મની અને પ્રીમિયમ ફિનિશ */
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', sans-serif;
+            background-color: #F8FAFC;
+            color: #090C15;
+            overflow-x: hidden;
+        }
+
+        /* ગોલ્ડન ગ્રેડિયન્ટ ટેક્સ્ટ - સબકોન્શિયસ પ્રીમિયમ ઇફેક્ટ */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #D4AF37 0%, #F59E0B 50%, #B45309 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-gradient-bg {
+            background: linear-gradient(135deg, #D4AF37 0%, #EAB308 50%, #CA8A04 100%);
+        }
+
+        /* એલિવેટેડ કાર્ડ શેડો - સ્પર્શ અને ઊંડાણનો અહેસાસ */
+        .luxury-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 10px 30px -10px rgba(9, 12, 21, 0.06);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .luxury-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212, 175, 55, 0.5);
+            box-shadow: 0 25px 50px -12px rgba(9, 12, 21, 0.14);
+        }
+
+        /* સ્મૂથ ટ્રાન્ઝિશન */
+        .lang-fade {
+            transition: opacity 0.25s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-royalGold selection:text-obsidian">
+
+    <!-- ==================== ટોપ બાર & નેવિગેશન (Minimalist High-Trust Header) ==================== -->
+    <nav class="sticky top-0 z-50 bg-obsidian/95 backdrop-blur-md border-b border-white/10 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- બ્રાન્ડ લોગો -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-xl gold-gradient-bg flex items-center justify-center text-obsidian font-extrabold text-xl shadow-lg">
+                        P
+                    </div>
+                    <div>
+                        <span class="font-bold text-xl tracking-tight text-white">Pocket<span class="text-royalGold">Web</span></span>
+                        <span class="block text-[10px] text-gray-400 uppercase tracking-widest" data-i18n="tagline">Digital Commerce Systems</span>
+                    </div>
+                </a>
+
+                <!-- ડેસ્કટોપ લિંક્સ -->
+                <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#solutions" class="text-gray-300 hover:text-royalGold transition" data-i18n="nav_solutions">સોલ્યુશન્સ</a>
+                    <a href="#psychology" class="text-gray-300 hover:text-royalGold transition" data-i18n="nav_why">શા માટે PocketWeb?</a>
+                    <a href="#founder" class="text-gray-300 hover:text-royalGold transition" data-i18n="nav_founder">લીડરશીપ</a>
+                    <a href="#contact" class="text-gray-300 hover:text-royalGold transition" data-i18n="nav_contact">સંપર્ક</a>
+                </div>
+
+                <!-- ભાષા બદલવાનું બટન (Language Switcher: ગુજરાતી / English) + CTA -->
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <button id="langToggleBtn" onclick="toggleLanguage()" 
+                        class="flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-semibold text-goldLight transition cursor-pointer">
+                        <i class="fas fa-globe text-royalGold"></i>
+                        <span id="currentLangLabel">English</span>
+                    </button>
+
+                    <a href="#contact" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-xl gold-gradient-bg text-obsidian font-bold text-sm hover:opacity-95 transition shadow-md">
+                        <span data-i18n="nav_cta">પ્રોજેક્ટ શરૂ કરો</span>
+                    </a>
+
+                    <!-- મોબાઈલ મેનુ બટન -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2 text-gray-300 hover:text-white">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- મોબાઈલ મેનુ -->
+        <div id="mobileMenu" class="hidden md:hidden bg-slateLuxury border-t border-white/10 px-4 pt-3 pb-6 space-y-3">
+            <a href="#solutions" class="block py-2 text-gray-200 hover:text-royalGold font-medium" data-i18n="nav_solutions">સોલ્યુશન્સ</a>
+            <a href="#psychology" class="block py-2 text-gray-200 hover:text-royalGold font-medium" data-i18n="nav_why">શા માટે PocketWeb?</a>
+            <a href="#founder" class="block py-2 text-gray-200 hover:text-royalGold font-medium" data-i18n="nav_founder">લીડરશીપ</a>
+            <a href="#contact" class="block py-3 text-center rounded-xl gold-gradient-bg text-obsidian font-bold" data-i18n="nav_cta">પ્રોજેક્ટ શરૂ કરો</a>
+        </div>
+    </nav>
+
+    <!-- ==================== હીરો સેક્શન (Universal Authority & Simplicity) ==================== -->
+    <section class="bg-obsidian text-white pt-16 pb-24 lg:pt-24 lg:pb-32 relative overflow-hidden">
+        <!-- સૂક્ષ્મ બેકગ્રાઉન્ડ ગ્લો -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-royalGold/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                
+                <!-- ટ્રસ્ટ બેજ -->
+                <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-goldLight text-xs sm:text-sm font-medium mb-8">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span data-i18n="hero_badge">નાના વેપારથી લઈને ગ્લોબલ એન્ટરપ્રાઇઝ સુધી • દરેક માટે સરળ અને શક્તિશાળી</span>
+                </div>
+
+                <!-- મુખ્ય હેડલાઇન -->
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.15] mb-6" data-i18n="hero_title">
+                    એવી વેબસાઈટ જે સામાન્ય માણસને સમજાય અને <span class="gold-gradient-text">અબજોપતિને પ્રભાવિત કરે.</span>
+                </h1>
+
+                <!-- સબ-હેડલાઇન (સાયકોલોજિકલ ક્લેરિટી) -->
+                <p class="text-gray-300 text-base sm:text-lg lg:text-xl max-w-2xl mx-auto mb-10 leading-relaxed" data-i18n="hero_subtitle">
+                    PocketWeb માત્ર વેબસાઈટ નથી બનાવતું, અમે ડિજિટલ સામ્રાજ્ય ઊભું કરીએ છીએ. હાઈ-સ્પીડ ઈ-કોમર્સ પ્લેટફોર્મ અને વિશ્વસનીય બિઝનેસ સિસ્ટમ—જે તમારા ગ્રાહકોનો વિશ્વાસ જીતીને વેચાણમાં અનેકગણો વધારો કરે છે.
+                </p>
+
+                <!-- પ્રાઈમરી એક્શન બટન્સ -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl gold-gradient-bg text-obsidian font-extrabold text-base sm:text-lg shadow-xl hover:scale-[1.02] transition flex items-center justify-center gap-2">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                        <span data-i18n="hero_btn_primary">સીધો સંપર્ક કરો</span>
+                    </a>
+                    <a href="#solutions" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-base sm:text-lg transition flex items-center justify-center gap-2">
+                        <span data-i18n="hero_btn_secondary">અમારા પ્લેટફોર્મ્સ જુઓ</span>
+                        <i class="fas fa-arrow-down text-sm text-royalGold"></i>
+                    </a>
+                </div>
+
+                <!-- ૩ મુખ્ય આધારસ્તંભ (Psychological Anchors) -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-16 pt-10 border-t border-white/10 text-left">
+                    <div class="flex items-start space-x-3.5">
+                        <div class="w-10 h-10 rounded-lg bg-royalGold/15 text-royalGold flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-base" data-i18n="pillar1_title">૧૦૦% વિશ્વાસ અને સુરક્ષા</h3>
+                            <p class="text-gray-400 text-xs sm:text-sm mt-1" data-i18n="pillar1_desc">દરેક ગ્રાહક નિશ્ચિંતપણે ખરીદી કરી શકે તેવું સુરક્ષિત માળખું.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3.5">
+                        <div class="w-10 h-10 rounded-lg bg-royalGold/15 text-royalGold flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-base" data-i18n="pillar2_title">સાયકોલોજિકલ ડિઝાઇન</h3>
+                            <p class="text-gray-400 text-xs sm:text-sm mt-1" data-i18n="pillar2_desc">મુલાકાતીને પહેલી જ સેકન્ડે ગ્રાહકમાં ફેરવતી વૈજ્ઞાનિક ગોઠવણી.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3.5">
+                        <div class="w-10 h-10 rounded-lg bg-royalGold/15 text-royalGold flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i class="fas fa-universal-access"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-base" data-i18n="pillar3_title">સર્વસમાવેશક સરળતા</h3>
+                            <p class="text-gray-400 text-xs sm:text-sm mt-1" data-i18n="pillar3_desc">સામાન્ય મોબાઈલ યુઝરથી લઈને મોટા ઉદ્યોગપતિ સુધી બધા માટે એકદમ સરળ.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ઈ-કોમર્સ & એન્ટરપ્રાઇઝ સોલ્યુશન્સ (Solutions Showcase) ==================== -->
+    <section id="solutions" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-700 bg-amber-100 px-3 py-1 rounded-full" data-i18n="sol_tag">ENTERPRISE & COMMERCE</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-obsidian mt-3 mb-4" data-i18n="sol_title">
+                    દરેક સ્તરના બિઝનેસ માટે શ્રેષ્ઠ ડિજિટલ સોલ્યુશન્સ
+                </h2>
+                <p class="text-gray-600 text-base sm:text-lg" data-i18n="sol_subtitle">
+                    તમે નાની દુકાન ચલાવતા હોવ કે કરોડોનું ટર્નઓવર ધરાવતી કંપની, અમારી સિસ્ટમ દરેક જરૂરિયાત મુજબ તૈયાર કરવામાં આવે છે.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- કાર્ડ 1: Flagship E-Commerce Engine -->
+                <div class="luxury-card rounded-2xl overflow-hidden flex flex-col">
+                    <div class="h-52 bg-slateLuxury relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/111625/D4AF37?text=Enterprise+E-Commerce'"
+                             alt="Enterprise E-Commerce" class="w-full h-full object-cover opacity-90">
+                        <span class="absolute top-4 left-4 bg-obsidian/90 text-royalGold text-xs font-bold px-3 py-1 rounded-lg border border-royalGold/30" data-i18n="card1_badge">
+                            સૌથી વધુ લોકપ્રિય
+                        </span>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-obsidian mb-2" data-i18n="card1_title">ગ્લોબલ ઈ-કોમર્સ પ્લેટફોર્મ</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-6" data-i18n="card1_desc">
+                                લાખો પ્રોડક્ટ્સ, ઓટોમેટિક પેમેન્ટ ગેટવે, સ્ટોક મેનેજમેન્ટ અને સુપર-ફાસ્ટ ચેકઆઉટ સાથેનું સંપૂર્ણ ઓનલાઈન શોપિંગ સામ્રાજ્ય.
+                            </p>
+                        </div>
+                        <button onclick="selectSolution('Global E-Commerce Platform')" 
+                            class="w-full py-3.5 px-4 rounded-xl bg-obsidian hover:bg-slateLuxury text-white font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                            <span data-i18n="card_btn">વિગતો મેળવો</span>
+                            <i class="fas fa-arrow-right text-royalGold text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- કાર્ડ 2: Corporate & Brand Authority -->
+                <div class="luxury-card rounded-2xl overflow-hidden flex flex-col">
+                    <div class="h-52 bg-slateLuxury relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/111625/D4AF37?text=Corporate+Brand'"
+                             alt="Corporate Architecture" class="w-full h-full object-cover opacity-90">
+                        <span class="absolute top-4 left-4 bg-obsidian/90 text-white text-xs font-bold px-3 py-1 rounded-lg" data-i18n="card2_badge">
+                            બિઝનેસ & કંપની
+                        </span>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-obsidian mb-2" data-i18n="card2_title">કોર્પોરેટ અને બ્રાન્ડ વેબસાઈટ</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-6" data-i18n="card2_desc">
+                                મોટા ઉદ્યોગપતિઓ, રોકાણકારો અને આંતરરાષ્ટ્રીય ક્લાયન્ટ્સ સામે તમારી કંપનીની મજબૂત અને પ્રતિષ્ઠિત છાપ ઊભી કરતી વેબસાઈટ.
+                            </p>
+                        </div>
+                        <button onclick="selectSolution('Corporate & Brand Website')" 
+                            class="w-full py-3.5 px-4 rounded-xl bg-obsidian hover:bg-slateLuxury text-white font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                            <span data-i18n="card_btn">વિગતો મેળવો</span>
+                            <i class="fas fa-arrow-right text-royalGold text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- કાર્ડ 3: Smart Local-to-Global Store -->
+                <div class="luxury-card rounded-2xl overflow-hidden flex flex-col">
+                    <div class="h-52 bg-slateLuxury relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/111625/D4AF37?text=Smart+Commerce'"
+                             alt="Smart Commerce" class="w-full h-full object-cover opacity-90">
+                        <span class="absolute top-4 left-4 bg-obsidian/90 text-emerald-400 text-xs font-bold px-3 py-1 rounded-lg" data-i18n="card3_badge">
+                            સરળ અને ઝડપી
+                        </span>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-obsidian mb-2" data-i18n="card3_title">સ્માર્ટ બિઝનેસ અને સર્વિસ પોર્ટલ</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-6" data-i18n="card3_desc">
+                                કોઈપણ વ્યક્તિ સરળતાથી વાપરી શકે અને સીધા WhatsApp પર ઓર્ડર કે બુકિંગ મેળવી શકે તેવી આધુનિક વેબ સિસ્ટમ.
+                            </p>
+                        </div>
+                        <button onclick="selectSolution('Smart Business & Service Portal')" 
+                            class="w-full py-3.5 px-4 rounded-xl bg-obsidian hover:bg-slateLuxury text-white font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                            <span data-i18n="card_btn">વિગતો મેળવો</span>
+                            <i class="fas fa-arrow-right text-royalGold text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== સાયકોલોજિકલ એડવાન્ટેજ (Why Choose PocketWeb) ==================== -->
+    <section id="psychology" class="py-20 bg-white border-y border-gray-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-trustBlue" data-i18n="psy_tag">DESIGN SCIENCE</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-obsidian mt-2 mb-6" data-i18n="psy_title">
+                        માણસના મગજ અને વિશ્વાસને સમજીને તૈયાર કરાયેલી ટેકનોલોજી
+                    </h2>
+                    <p class="text-gray-600 text-base leading-relaxed mb-8" data-i18n="psy_desc">
+                        જ્યારે કોઈ વ્યક્તિ તમારી વેબસાઈટ ખોલે છે, ત્યારે માત્ર ૦.૦૫ સેકન્ડમાં તે નક્કી કરી લે છે કે તમારી પર વિશ્વાસ કરવો કે નહીં. અમે કલર સાયકોલોજી, સ્પષ્ટ લખાણ અને સરળ નેવિગેશનનો ઉપયોગ કરીને મુલાકાતીના મનમાં કાયમી વિશ્વાસ ઊભો કરીએ છીએ.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-emerald-600 text-lg"></i>
+                            <span class="text-gray-800 font-medium text-sm sm:text-base" data-i18n="psy_point1">શૂન્ય ગૂંચવણ — દરેક ઉંમરની વ્યક્તિ આસાનીથી ઓર્ડર કરી શકે.</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-emerald-600 text-lg"></i>
+                            <span class="text-gray-800 font-medium text-sm sm:text-base" data-i18n="psy_point2">હાઈ-કન્વર્ઝન લેઆઉટ — મુલાકાતીઓને ખરીદી કરવા પ્રેરિત કરતી રચના.</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-emerald-600 text-lg"></i>
+                            <span class="text-gray-800 font-medium text-sm sm:text-base" data-i18n="psy_point3">વૈશ્વિક સ્ટાન્ડર્ડ — મોબાઈલ, ટેબ્લેટ અને ડેસ્કટોપ પર એકસરખું પ્રીમિયમ પ્રદર્શન.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- વિઝ્યુઅલ ટ્રસ્ટ કાર્ડ -->
+                <div class="lg:col-span-6">
+                    <div class="bg-obsidian text-white rounded-3xl p-8 sm:p-10 shadow-2xl relative overflow-hidden">
+                        <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-royalGold/20 rounded-full blur-2xl"></div>
+                        <div class="flex items-center justify-between border-b border-white/10 pb-6 mb-6">
+                            <div>
+                                <div class="text-xs text-gray-400 uppercase tracking-wider" data-i18n="metric_label">બિઝનેસ ઇમ્પેક્ટ</div>
+                                <div class="text-2xl sm:text-3xl font-bold text-royalGold mt-1">PocketWeb Architecture</div>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-royalGold text-xl">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="bg-white/5 p-4 rounded-2xl border border-white/10">
+                                <div class="text-2xl sm:text-3xl font-extrabold text-white">0.5s</div>
+                                <div class="text-xs text-gray-400 mt-1" data-i18n="stat1">અલ્ટ્રા-ફાસ્ટ લોડિંગ સ્પીડ</div>
+                            </div>
+                            <div class="bg-white/5 p-4 rounded-2xl border border-white/10">
+                                <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">3X</div>
+                                <div class="text-xs text-gray-400 mt-1" data-i18n="stat2">વધુ ગ્રાહક વિશ્વાસ અને વેચાણ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== લીડરશીપ / ફાઉન્ડર (Clean, Dignified & Factual) ==================== -->
+    <section id="founder" class="py-16">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="luxury-card rounded-3xl p-8 sm:p-10 bg-white border border-gray-200 flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="flex items-center space-x-5">
+                    <div class="w-20 h-20 rounded-2xl bg-obsidian text-royalGold flex items-center justify-center text-3xl font-serif font-bold shadow-md flex-shrink-0">
+                        DC
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-amber-700" data-i18n="founder_role">FOUNDER & CEO • POCKETWEB</span>
+                        <h3 class="text-2xl font-bold text-obsidian mt-0.5">Dax Chauhan</h3>
+                        <p class="text-gray-600 text-sm mt-1" data-i18n="founder_info">
+                            ઉંમર: ૧૪ વર્ષ • ધોરણ ૧૦ | નેક્સ્ટ-જનરેશન વેબ આર્કિટેક્ટ
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto text-sm">
+                    <a href="mailto:daxchauhan200@gmail.com" class="px-4 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-obsidian font-medium flex items-center justify-center gap-2 transition">
+                        <i class="fas fa-envelope text-amber-700"></i>
+                        <span>daxchauhan200@gmail.com</span>
+                    </a>
+                    <a href="tel:+918980370599" class="px-4 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-obsidian font-medium flex items-center justify-center gap-2 transition">
+                        <i class="fas fa-phone-alt text-emerald-700"></i>
+                        <span>+91 89803 70599</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== સીધો WHATSAPP મેસેજ બોક્સ (Direct WhatsApp Inquiry Box) ==================== -->
+    <section id="contact" class="py-20 bg-obsidian text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-slateLuxury border border-white/15 rounded-3xl p-6 sm:p-12 shadow-2xl">
+                
+                <div class="text-center mb-8">
+                    <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold mb-3">
+                        <i class="fab fa-whatsapp mr-1.5 text-sm"></i> DIRECT EXECUTIVE LINE
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white" data-i18n="contact_title">
+                        તમારા પ્રોજેક્ટની શરૂઆત કરો
+                    </h2>
+                    <p class="text-gray-400 mt-2 text-sm sm:text-base max-w-xl mx-auto" data-i18n="contact_subtitle">
+                        નીચેના બોક્સમાં તમારી વિગત અને મેસેજ ટાઈપ કરો. બટન દબાવતા જ તમારો સંદેશ સીધો Dax Chauhan ના WhatsApp (+91 8980370599) પર મોકલાઈ જશે.
+                    </p>
+                </div>
+
+                <form id="whatsappForm" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="senderName" class="block text-sm font-medium text-gray-300 mb-2" data-i18n="form_name_label">
+                                તમારું નામ / કંપનીનું નામ *
+                            </label>
+                            <input type="text" id="senderName" required 
+                                placeholder="Dax Chauhan / Enterprise"
+                                class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-royalGold transition">
+                        </div>
+
+                        <div>
+                            <label for="websiteType" class="block text-sm font-medium text-gray-300 mb-2" data-i18n="form_type_label">
+                                પ્રોજેક્ટનો પ્રકાર
+                            </label>
+                            <select id="websiteType" 
+                                class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 text-white focus:outline-none focus:border-royalGold transition">
+                                <option value="Global E-Commerce Platform">Global E-Commerce Platform (ઈ-કોમર્સ)</option>
+                                <option value="Corporate & Brand Website">Corporate & Brand Website (બિઝનેસ/કંપની)</option>
+                                <option value="Smart Business & Service Portal">Smart Business & Service Portal (સ્માર્ટ પોર્ટલ)</option>
+                                <option value="Custom Enterprise Solution">Custom Enterprise Solution (કસ્ટમ પ્રોજેક્ટ)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="userMessage" class="block text-sm font-medium text-gray-300 mb-2" data-i18n="form_msg_label">
+                            તમારો મેસેજ અહીં ટાઈપ કરો *
+                        </label>
+                        <textarea id="userMessage" rows="4" required 
+                            placeholder="નમસ્તે PocketWeb, મારે મારા બિઝનેસ માટે એક આધુનિક વેબસાઈટ બનાવવી છે..."
+                            class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-royalGold transition"></textarea>
+                    </div>
+
+                    <!-- નોટિફિકેશન બોક્સ -->
+                    <div id="statusBox" class="hidden p-4 rounded-xl text-sm font-medium text-center"></div>
+
+                    <button type="submit" 
+                        class="w-full py-4 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base sm:text-lg shadow-lg transition flex items-center justify-center gap-3 cursor-pointer">
+                        <i class="fab fa-whatsapp text-2xl"></i>
+                        <span data-i18n="form_submit_btn">સીધો WhatsApp પર મેસેજ મોકલો</span>
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ફૂટર (Footer) ==================== -->
+    <footer class="bg-obsidian border-t border-white/10 py-10 text-gray-400 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-2">
+                <span class="font-bold text-white text-base">Pocket<span class="text-royalGold">Web</span></span>
+                <span>• CEO: Dax Chauhan</span>
+            </div>
+            <div class="text-center">
+                <span>Email: daxchauhan200@gmail.com | Mo: +91 8980370599</span>
+            </div>
+            <div>
+                <span>© 2026 PocketWeb. All Rights Reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT (Bilingual Engine + Direct WhatsApp) ==================== -->
+    <script>
+        // CEO Dax Chauhan નો સાચો WhatsApp નંબર
+        const CEO_WHATSAPP_NUMBER = "918980370599";
+
+        // બંને ભાષાઓનો ડેટા (ગુજરાતી અને અંગ્રેજી)
+        const translations = {
+            gu: {
+                tagline: "ડિજિટલ કોમર્સ સિસ્ટમ્સ",
+                nav_solutions: "સોલ્યુશન્સ",
+                nav_why: "શા માટે PocketWeb?",
+                nav_founder: "લીડરશીપ",
+                nav_contact: "સંપર્ક",
+                nav_cta: "પ્રોજેક્ટ શરૂ કરો",
+                hero_badge: "નાના વેપારથી લઈને ગ્લોબલ એન્ટરપ્રાઇઝ સુધી • દરેક માટે સરળ અને શક્તિશાળી",
+                hero_title: 'એવી વેબસાઈટ જે સામાન્ય માણસને સમજાય અને <span class="gold-gradient-text">અબજોપતિને પ્રભાવિત કરે.</span>',
+                hero_subtitle: "PocketWeb માત્ર વેબસાઈટ નથી બનાવતું, અમે ડિજિટલ સામ્રાજ્ય ઊભું કરીએ છીએ. હાઈ-સ્પીડ ઈ-કોમર્સ પ્લેટફોર્મ અને વિશ્વસનીય બિઝનેસ સિસ્ટમ—જે તમારા ગ્રાહકોનો વિશ્વાસ જીતીને વેચાણમાં અનેકગણો વધારો કરે છે.",
+                hero_btn_primary: "સીધો સંપર્ક કરો",
+                hero_btn_secondary: "અમારા પ્લેટફોર્મ્સ જુઓ",
+                pillar1_title: "૧૦૦% વિશ્વાસ અને સુરક્ષા",
+                pillar1_desc: "દરેક ગ્રાહક નિશ્ચિંતપણે ખરીદી કરી શકે તેવું સુરક્ષિત માળખું.",
+                pillar2_title: "સાયકોલોજિકલ ડિઝાઇન",
+                pillar2_desc: "મુલાકાતીને પહેલી જ સેકન્ડે ગ્રાહકમાં ફેરવતી વૈજ્ઞાનિક ગોઠવણી.",
+                pillar3_title: "સર્વસમાવેશક સરળતા",
+                pillar3_desc: "સામાન્ય મોબાઈલ યુઝરથી લઈને મોટા ઉદ્યોગપતિ સુધી બધા માટે એકદમ સરળ.",
+                sol_tag: "ENTERPRISE & COMMERCE",
+                sol_title: "દરેક સ્તરના બિઝનેસ માટે શ્રેષ્ઠ ડિજિટલ સોલ્યુશન્સ",
+                sol_subtitle: "તમે નાની દુકાન ચલાવતા હોવ કે કરોડોનું ટર્નઓવર ધરાવતી કંપની, અમારી સિસ્ટમ દરેક જરૂરિયાત મુજબ તૈયાર કરવામાં આવે છે.",
+                card1_badge: "સૌથી વધુ લોકપ્રિય",
+                card1_title: "ગ્લોબલ ઈ-કોમર્સ પ્લેટફોર્મ",
+                card1_desc: "લાખો પ્રોડક્ટ્સ, ઓટોમેટિક પેમેન્ટ ગેટવે, સ્ટોક મેનેજમેન્ટ અને સુપર-ફાસ્ટ ચેકઆઉટ સાથેનું સંપૂર્ણ ઓનલાઈન શોપિંગ સામ્રાજ્ય.",
+                card2_badge: "બિઝનેસ & કંપની",
+                card2_title: "કોર્પોરેટ અને બ્રાન્ડ વેબસાઈટ",
+                card2_desc: "મોટા ઉદ્યોગપતિઓ, રોકાણકારો અને આંતરરાષ્ટ્રીય ક્લાયન્ટ્સ સામે તમારી કંપનીની મજબૂત અને પ્રતિષ્ઠિત છાપ ઊભી કરતી વેબસાઈટ.",
+                card3_badge: "સરળ અને ઝડપી",
+                card3_title: "સ્માર્ટ બિઝનેસ અને સર્વિસ પોર્ટલ",
+                card3_desc: "કોઈપણ વ્યક્તિ સરળતાથી વાપરી શકે અને સીધા WhatsApp પર ઓર્ડર કે બુકિંગ મેળવી શકે તેવી આધુનિક વેબ સિસ્ટમ.",
+                card_btn: "વિગતો મેળવો",
+                psy_tag: "DESIGN SCIENCE",
+                psy_title: "માણસના મગજ અને વિશ્વાસને સમજીને તૈયાર કરાયેલી ટેકનોલોજી",
+                psy_desc: "જ્યારે કોઈ વ્યક્તિ તમારી વેબસાઈટ ખોલે છે, ત્યારે માત્ર ૦.૦૫ સેકન્ડમાં તે નક્કી કરી લે છે કે તમારી પર વિશ્વાસ કરવો કે નહીં. અમે કલર સાયકોલોજી, સ્પષ્ટ લખાણ અને સરળ નેવિગેશનનો ઉપયોગ કરીને મુલાકાતીના મનમાં કાયમી વિશ્વાસ ઊભો કરીએ છીએ.",
+                psy_point1: "શૂન્ય ગૂંચવણ — દરેક ઉંમરની વ્યક્તિ આસાનીથી ઓર્ડર કરી શકે.",
+                psy_point2: "હાઈ-કન્વર્ઝન લેઆઉટ — મુલાકાતીઓને ખરીદી કરવા પ્રેરિત કરતી રચના.",
+                psy_point3: "વૈશ્વિક સ્ટાન્ડર્ડ — મોબાઈલ, ટેબ્લેટ અને ડેસ્કટોપ પર એકસરખું પ્રીમિયમ પ્રદર્શન.",
+                metric_label: "બિઝનેસ ઇમ્પેક્ટ",
+                stat1: "અલ્ટ્રા-ફાસ્ટ લોડિંગ સ્પીડ",
+                stat2: "વધુ ગ્રાહક વિશ્વાસ અને વેચાણ",
+                founder_role: "FOUNDER & CEO • POCKETWEB",
+                founder_info: "ઉંમર: ૧૪ વર્ષ • ધોરણ ૧૦ | નેક્સ્ટ-જનરેશન વેબ આર્કિટેક્ટ",
+                contact_title: "તમારા પ્રોજેક્ટની શરૂઆત કરો",
+                contact_subtitle: "નીચેના બોક્સમાં તમારી વિગત અને મેસેજ ટાઈપ કરો. બટન દબાવતા જ તમારો સંદેશ સીધો Dax Chauhan ના WhatsApp (+91 8980370599) પર મોકલાઈ જશે.",
+                form_name_label: "તમારું નામ / કંપનીનું નામ *",
+                form_type_label: "પ્રોજેક્ટનો પ્રકાર",
+                form_msg_label: "તમારો મેસેજ અહીં ટાઈપ કરો *",
+                form_submit_btn: "સીધો WhatsApp પર મેસેજ મોકલો"
+            },
+            en: {
+                tagline: "Digital Commerce Systems",
+                nav_solutions: "Solutions",
+                nav_why: "Why PocketWeb?",
+                nav_founder: "Leadership",
+                nav_contact: "Contact",
+                nav_cta: "Start a Project",
+                hero_badge: "From Local Businesses to Global Enterprises • Simple Yet Powerful",
+                hero_title: 'Websites Intuitive Enough for Anyone, <span class="gold-gradient-text">Built to Impress Billionaires.</span>',
+                hero_subtitle: "PocketWeb doesn't just build websites—we engineer digital empires. High-speed e-commerce platforms and high-trust business architectures designed to maximize customer confidence and revenue.",
+                hero_btn_primary: "Direct Inquiry",
+                hero_btn_secondary: "Explore Platforms",
+                pillar1_title: "100% Trust & Security",
+                pillar1_desc: "Enterprise-grade architecture ensuring every customer transacts with complete confidence.",
+                pillar2_title: "Behavioral Design",
+                pillar2_desc: "Scientifically structured layouts that convert visitors into loyal buyers within seconds.",
+                pillar3_title: "Universal Simplicity",
+                pillar3_desc: "Effortless navigation tailored for everyday mobile users and global executives alike.",
+                sol_tag: "ENTERPRISE & COMMERCE",
+                sol_title: "Precision Digital Solutions for Every Scale",
+                sol_subtitle: "Whether you operate a growing store or a multi-crore enterprise, our systems are engineered to scale seamlessly.",
+                card1_badge: "Most Popular",
+                card1_title: "Global E-Commerce Platform",
+                card1_desc: "Complete online retail infrastructure with automated payments, inventory control, and ultra-fast checkout.",
+                card2_badge: "Enterprise & Brand",
+                card2_title: "Corporate & Brand Architecture",
+                card2_desc: "Commanding digital presence crafted to establish instant authority with investors and global clients.",
+                card3_badge: "Fast & Direct",
+                card3_title: "Smart Business & Service Portal",
+                card3_desc: "Streamlined web systems enabling instant customer inquiries and direct WhatsApp order processing.",
+                card_btn: "Request Details",
+                psy_tag: "DESIGN SCIENCE",
+                psy_title: "Engineered Around Human Psychology & Instant Trust",
+                psy_desc: "Visitors form an impression in just 0.05 seconds. By combining color psychology, visual clarity, and frictionless UX, we eliminate hesitation and build immediate credibility.",
+                psy_point1: "Zero Friction — Effortless usability across all age groups and devices.",
+                psy_point2: "High-Conversion Architecture — Strategically designed to drive decisive action.",
+                psy_point3: "Global Standards — Flawless performance across mobile, tablet, and desktop.",
+                metric_label: "BUSINESS IMPACT",
+                stat1: "Ultra-Fast Load Performance",
+                stat2: "Higher Customer Trust & Conversion",
+                founder_role: "FOUNDER & CEO • POCKETWEB",
+                founder_info: "Age: 14 Years Old • Std 10 | Next-Generation Web Architect",
+                contact_title: "Initiate Your Project",
+                contact_subtitle: "Enter your details below. Your message will be formatted and sent directly to CEO Dax Chauhan on WhatsApp (+91 8980370599).",
+                form_name_label: "Your Name / Organization *",
+                form_type_label: "Solution Type",
+                form_msg_label: "Type Your Message Here *",
+                form_submit_btn: "Send Direct Message on WhatsApp"
+            }
+        };
+
+        let currentLang = 'gu';
+
+        // ભાષા બદલવાનું ફંક્શન (Toggle between Gujarati & English)
+        function toggleLanguage() {
+            currentLang = currentLang === 'gu' ? 'en' : 'gu';
+            document.documentElement.lang = currentLang;
+            
+            // બટનનું લેબલ બદલો (જો ગુજરાતી ચાલુ હોય તો બટન પર English દેખાય)
+            document.getElementById('currentLangLabel').textContent = currentLang === 'gu' ? 'English' : 'ગુજરાતી';
+
+            // બધા ટેક્સ્ટ અપડેટ કરો
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.innerHTML = translations[currentLang][key];
+                }
+            });
+
+            // પ્લેસહોલ્ડર અપડેટ કરો
+            const msgInput = document.getElementById('userMessage');
+            if (currentLang === 'gu') {
+                msgInput.placeholder = "નમસ્તે PocketWeb, મારે મારા બિઝનેસ માટે એક આધુનિક વેબસાઈટ બનાવવી છે...";
+            } else {
+                msgInput.placeholder = "Hello PocketWeb, I want to build a high-converting website for my business...";
+            }
+        }
+
+        // મોબાઈલ મેનુ ટોગલ
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // કાર્ડ પરથી સોલ્યુશન પસંદ કરવાનું ફંક્શન
+        function selectSolution(solutionName) {
+            const selectEl = document.getElementById('websiteType');
+            const msgBox = document.getElementById('userMessage');
+
+            for (let i = 0; i < selectEl.options.length; i++) {
+                if (selectEl.options[i].value === solutionName) {
+                    selectEl.selectedIndex = i;
+                    break;
+                }
+            }
+
+            if (currentLang === 'gu') {
+                msgBox.value = `નમસ્તે Dax Chauhan (PocketWeb), મને "${solutionName}" વિશે વધુ વિગતો જોઈએ છે. આપણે આ પ્રોજેક્ટ કેવી રીતે શરૂ કરી શકીએ?`;
+            } else {
+                msgBox.value = `Hello Dax Chauhan (PocketWeb), I am interested in "${solutionName}". Let's discuss how we can start this project.`;
+            }
+
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => document.getElementById('senderName').focus(), 600);
+        }
+
+        // સ્ટેટસ મેસેજ બતાવવા માટે
+        function showStatus(text, isError = false) {
+            const box = document.getElementById('statusBox');
+            box.textContent = text;
+            box.classList.remove('hidden', 'bg-red-500/20', 'text-red-300', 'bg-emerald-500/20', 'text-emerald-300');
+            if (isError) {
+                box.classList.add('bg-red-500/20', 'text-red-300');
+            } else {
+                box.classList.add('bg-emerald-500/20', 'text-emerald-300');
+            }
+        }
+
+        // WhatsApp પર મેસેજ મોકલવાનું લોજિક
+        document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('senderName').value.trim();
+            const projectType = document.getElementById('websiteType').value;
+            const message = document.getElementById('userMessage').value.trim();
+
+            if (!name || !message) {
+                showStatus(currentLang === 'gu' ? "કૃપા કરીને તમારું નામ અને મેસેજ લખો." : "Please enter your name and message.", true);
+                return;
+            }
+
+            const formattedMessage = 
+                `*POCKETWEB - NEW PROJECT INQUIRY*\n` +
+                `━━━━━━━━━━━━━━━━━━━━\n` +
+                `👤 *Client:* ${name}\n` +
+                `💼 *Solution:* ${projectType}\n` +
+                `📝 *Message:* ${message}\n` +
+                `━━━━━━━━━━━━━━━━━━━━\n` +
+                `_Sent to CEO Dax Chauhan via PocketWeb Official_`;
+
+            const whatsappUrl = `https://wa.me/${CEO_WHATSAPP_NUMBER}?text=${encodeURIComponent(formattedMessage)}`;
+
+            showStatus(
+                currentLang === 'gu' 
+                    ? "તમારો મેસેજ તૈયાર છે! Dax Chauhan ના WhatsApp પર લઈ જવામાં આવી રહ્યા છો..." 
+                    : "Message ready! Redirecting to Dax Chauhan's WhatsApp...", 
+                false
+            );
+
+            setTimeout(() => {
+                window.open(whatsappUrl, '_blank');
+            }, 500);
+        });
+    </script>
+</body>
+</html>
